@@ -1,0 +1,35 @@
+{
+  "name": "Concurrent Traffic Simulation",
+  "image": "concurrent-traffic-simulation-dev:latest",
+  "initializeCommand": "bash ${localWorkspaceFolder}/scripts/build_image.sh",
+  "containerEnv": {
+    "HOST_UID": "${localEnv:UID}",
+    "HOST_GID": "${localEnv:GID}"
+  },
+  "containerUser": "root",
+  "remoteUser": "ubuntu",
+  "updateRemoteUserUID": false,
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.shell.linux": "bash",
+        "editor.formatOnSave": true,
+        "C_Cpp.clang_format_style": "file",
+        "C_Cpp.default.cppStandard": "c++17"
+      },
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools"
+      ]
+    }
+  },
+  "postStartCommand": "bash",
+  "runArgs": [
+    "--rm",
+    "--hostname", "concurrent-traffic-simulation-devcontainer",
+    "--name", "concurrent-traffic-simulation-dev-${localEnv:USER}",
+    "--env", "DISPLAY=${localEnv:DISPLAY}",
+    "--volume", "/tmp/.X11-unix:/tmp/.X11-unix",
+    "--gpus", "all"
+  ]
+}
